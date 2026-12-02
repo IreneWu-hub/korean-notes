@@ -264,6 +264,71 @@ li.markableItem {
   color: #ffffff;
 }
 
+.exportBar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  background-color: var(--ifm-background-surface-color, #ffffff);
+}
+
+.exportActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exportBtn,
+.exportBtnPrimary {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.exportBtn {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background-color: var(--ifm-background-surface-color, #ffffff);
+  color: var(--ifm-color-emphasis-800);
+}
+
+.exportBtn:hover:not(:disabled) {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.exportBtnPrimary {
+  border: 1px solid var(--ifm-color-primary);
+  background-color: var(--ifm-color-primary);
+  color: #ffffff;
+}
+
+.exportBtnPrimary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.exportBtn:disabled,
+.exportBtnPrimary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.exportFeedback {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  text-align: center;
+}
+
 .drawerFooter {
   display: flex;
   align-items: center;

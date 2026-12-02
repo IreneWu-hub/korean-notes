@@ -1,6 +1,16 @@
 import React, { useEffect, useState, useCallback, useRef, type ReactNode } from 'react';
 import { useLocation } from '@docusaurus/router';
 import { KoreanAudio } from '@site/src/components/KoreanAudio';
+import {
+  buildReviewUrl,
+  buildSummaryText,
+  clearWeakParamFromUrl,
+  getFormattedDate,
+  getLessonTitle,
+  parseWeakIdsFromUrl,
+  renderSummaryCardBlob,
+  type PracticeSummaryPayload,
+} from './exportUtils';
 import styles from './styles.module.css';
 
 type MarkStatus = 'done' | 'weak';
@@ -178,17 +188,49 @@ export default function PracticeMarker(): ReactNode {
   const [marks, setMarks] = useState<Record<string, MarkStatus>>({});
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [questionMap, setQuestionMap] = useState<Record<string, ParsedQuestion>>({});
+  const [exportFeedback, setExportFeedback] = useState<string | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
   const questionMapRef = useRef<Record<string, ParsedQuestion>>({});
   const marksRef = useRef<Record<string, MarkStatus>>({});
+  const feedbackTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     marksRef.current = marks;
   }, [marks]);
 
-  // 切換頁面時重置本輪標記
   useEffect(() => {
-    setMarks({});
-    setDrawerOpen(false);
+    return () => {
+      if (feedbackTimerRef.current !== null) {
+        window.clearTimeout(feedbackTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showFeedback = useCallback((msg: string) => {
+    setExportFeedback(msg);
+    if (feedbackTimerRef.current !== null) {
+      window.clearTimeout(feedbackTimerRef.current);
+    }
+    feedbackTimerRef.current = window.setTimeout(() => {
+      setExportFeedback(null);
+    }, 2200);
+  }, []);
+
+  // 切換頁面時重置本輪標記；若網址帶有 ?weak=... 則自動還原待加強清單
+  useEffect(() => {
+    const urlWeakIds = parseWeakIdsFromUrl();
+    if (urlWeakIds.length > 0) {
+      const restored: Record<string, MarkStatus> = {};
+      urlWeakIds.forEach((id) => {
+        restored[id] = 'weak';
+      });
+      setMarks(restored);
+      setDrawerOpen(true);
+    } else {
+      setMarks({});
+      setDrawerOpen(false);
+    }
+    setExportFeedback(null);
   }, [pathname]);
 
   // 掃描並綁定角色 A 題目（支援非同步 chunk 載入與 HMR / 分頁重繪自動重綁）
@@ -359,6 +401,8 @@ export default function PracticeMarker(): ReactNode {
 
   const handleClearAll = useCallback(() => {
     setMarks({});
+    clearWeakParamFromUrl();
+    setExportFeedback(null);
   }, []);
 
   const handleMarkDone = useCallback((id: string) => {
@@ -392,6 +436,118 @@ export default function PracticeMarker(): ReactNode {
     });
 
   const totalMarked = doneCount + weakItems.length;
+
+  const buildPayload = useCallback((): PracticeSummaryPayload => {
+    const weakIds = weakItems.map((item) => item.id);
+    return {
+      lessonTitle: getLessonTitle(),
+      dateText: getFormattedDate(),
+      doneCount,
+      weakItems: weakItems.map((item) => ({ id: item.id, label: item.label })),
+      reviewUrl: buildReviewUrl(weakIds),
+    };
+  }, [doneCount, weakItems]);
+
+  const handleCopyText = useCallback(async () => {
+    const text = buildSummaryText(buildPayload());
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showFeedback('已複製文字結果 ✓');
+    } catch {
+      showFeedback('複製失敗，請手動選取');
+    }
+  }, [buildPayload, showFeedback]);
+
+  const canNativeShare =
+    typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const canClipboardImage =
+    typeof ClipboardItem !== 'undefined' &&
+    typeof navigator !== 'undefined' &&
+    typeof navigator.clipboard?.write === 'function';
+
+  const handleCopyImage = useCallback(async () => {
+    if (isExporting) return;
+    setIsExporting(true);
+    try {
+      const payload = buildPayload();
+      const blob = await renderSummaryCardBlob(payload);
+
+      if (canClipboardImage) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showFeedback('已複製圖卡，可直接貼上 ✓');
+          return;
+        } catch {
+          // 部分瀏覽器不支援寫入圖片至剪貼簿，改為下載圖卡
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const slug = payload.lessonTitle.replace(/[^\w\u4e00-\u9fff-]+/g, '-').replace(/^-|-$/g, '');
+      a.href = url;
+      a.download = `${slug || 'practice'}-結算結果.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showFeedback('此環境不支援複製圖片，已改為下載 ✓');
+    } catch {
+      showFeedback('產生圖卡失敗');
+    } finally {
+      setIsExporting(false);
+    }
+  }, [buildPayload, canClipboardImage, isExporting, showFeedback]);
+
+  const handleShare = useCallback(async () => {
+    if (isExporting || !canNativeShare) return;
+    setIsExporting(true);
+    try {
+      const payload = buildPayload();
+      const summaryText = buildSummaryText(payload);
+
+      try {
+        const blob = await renderSummaryCardBlob(payload);
+        const file = new File([blob], 'practice-summary.png', { type: 'image/png' });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: payload.lessonTitle,
+            text: summaryText,
+          });
+          showFeedback('已分享結果 ✓');
+          return;
+        }
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+      }
+
+      try {
+        await navigator.share({
+          title: payload.lessonTitle,
+          text: summaryText,
+          url: payload.reviewUrl || undefined,
+        });
+        showFeedback('已分享結果 ✓');
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        showFeedback('分享失敗');
+      }
+    } finally {
+      setIsExporting(false);
+    }
+  }, [buildPayload, canNativeShare, isExporting, showFeedback]);
 
   return (
     <div className={styles.floatingWrap}>
@@ -449,6 +605,44 @@ export default function PracticeMarker(): ReactNode {
               </ul>
             )}
           </div>
+
+          {totalMarked > 0 && (
+            <div className={styles.exportBar}>
+              <div className={styles.exportActions}>
+                <button
+                  type="button"
+                  onClick={handleCopyText}
+                  disabled={isExporting}
+                  className={styles.exportBtn}
+                  title="複製文字結果（含待加強複習連結）">
+                  📋 複製結果
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyImage}
+                  disabled={isExporting}
+                  className={styles.exportBtn}
+                  title="複製結算結果圖片到剪貼簿，可直接貼進 LINE / Discord">
+                  🖼️ 複製圖卡
+                </button>
+                {canNativeShare && (
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    disabled={isExporting}
+                    className={styles.exportBtnPrimary}
+                    title="透過系統分享給夥伴（支援圖片或文字連結）">
+                    📤 分享
+                  </button>
+                )}
+              </div>
+              {exportFeedback && (
+                <div className={styles.exportFeedback} role="status">
+                  {exportFeedback}
+                </div>
+              )}
+            </div>
+          )}
 
           <div className={styles.drawerFooter}>
             <span className={styles.hintText}>點題目循環：未考 ➔ 已考 ➔ 待加強</span>
