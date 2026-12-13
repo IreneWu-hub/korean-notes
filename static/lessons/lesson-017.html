@@ -320,15 +320,14 @@
                         </div>
 
                         <!-- 課堂補充名詞句尾: 카페예요 -->
-                        <div class="bg-white rounded-xl p-3.5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="text-sm text-slate-700 space-y-1">
+                        <div class="bg-white rounded-xl p-3.5 border border-slate-200">
+                            <div class="text-sm text-slate-700 space-y-1.5">
                                 <p class="font-bold text-slate-900">📌 課堂複習名詞句尾「是…」：<code class="bg-slate-100 px-1.5 py-0.5 rounded">-(이)에요</code>（有收音 ➔ 이에요／無收音 ➔ 예요）</p>
-                                <p>• 有收音：식당<strong>이에요</strong>.（是餐廳）　• 無收音（課堂補充）：카페<strong>예요</strong>.（是咖啡廳，注意是 <strong>예요</strong> 不是 에요！）</p>
+                                <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                                    <span class="inline-flex items-center gap-1">• 有收音：식당<strong>이에요</strong>.（是餐廳）<button onclick="speakKorean('식당이에요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                                    <span class="inline-flex items-center gap-1">• 無收音（課堂補充）：카페<strong>예요</strong>.（是咖啡廳，注意是 <strong>예요</strong> 不是 에요！）<button onclick="speakKorean('카페예요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                                </p>
                             </div>
-                            <button onclick="speakKorean('카페예요.')" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-full flex-shrink-0 self-start sm:self-center" title="點擊發音">
-                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                                카페예요
-                            </button>
                         </div>
 
                         <!-- ✨ 課外補充：-아요/어요 進階縮寫大整理 & 形容詞修飾名詞 -->
@@ -350,8 +349,14 @@
                                         <span>• <strong>있다/없다</strong> 接 <code class="bg-purple-50 px-1 rounded">-는</code>：<strong>맛있는</strong> 식당（好吃的餐廳）</span>
                                         <button onclick="speakKorean('맛있는 식당')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
                                     </div>
-                                    <p>• <strong>無收音</strong> 接 <code class="bg-purple-50 px-1 rounded">-ㄴ</code>：싸다 ➔ <strong>싼</strong> 가게（便宜的店）</p>
-                                    <p>• <strong>有收音</strong> 接 <code class="bg-purple-50 px-1 rounded">-은</code>：넓다 ➔ <strong>넓은</strong> 매장（寬敞的店面）</p>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span>• <strong>無收音</strong> 接 <code class="bg-purple-50 px-1 rounded">-ㄴ</code>：싸다 ➔ <strong>싼</strong> 가게（便宜的店）</span>
+                                        <button onclick="speakKorean('싼 가게')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span>• <strong>有收音</strong> 接 <code class="bg-purple-50 px-1 rounded">-은</code>：넓다 ➔ <strong>넓은</strong> 매장（寬敞的店面）</span>
+                                        <button onclick="speakKorean('넓은 매장')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -387,12 +392,13 @@
                                     </div>
                                     <button onclick="speakKorean('커피를 안 마셔요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
                                 </div>
-                                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
-                                    <div>
-                                        <p class="text-lg font-bold text-slate-900"><span class="text-rose-600">안</span> 비싸요. / <span class="text-rose-600">안</span> 친절해요.</p>
-                                        <p class="text-sm font-semibold text-slate-600">不貴。／不親切。（形容詞不拆開！）</p>
-                                    </div>
-                                    <button onclick="speakKorean('안 비싸요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                <div class="pt-1.5 border-t border-slate-100">
+                                    <p class="text-lg font-bold text-slate-900 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                        <span class="inline-flex items-center gap-0.5"><span class="text-rose-600">안</span> 비싸요.<button onclick="speakKorean('안 비싸요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                                        <span class="text-slate-300 font-normal">/</span>
+                                        <span class="inline-flex items-center gap-0.5"><span class="text-rose-600">안</span> 친절해요.<button onclick="speakKorean('안 친절해요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                                    </p>
+                                    <p class="text-sm font-semibold text-slate-600">不貴。／不親切。（形容詞不拆開！）</p>
                                 </div>
                             </div>
                         </div>
@@ -566,9 +572,14 @@
                     <div class="bg-white rounded-xl p-4 border border-gray-200 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-900">📘 課堂時態與搭配</span>
-                            <button onclick="speakKorean('그림을 그리다. 그려요. 그렸어요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
                         </div>
-                        <p class="text-lg font-bold text-slate-900">그리다 <span class="text-slate-400">➔</span> 그려요 <span class="text-slate-400">➔</span> 그렸어요</p>
+                        <p class="text-lg font-bold text-slate-900 flex flex-wrap items-center gap-1.5">
+                            <span class="inline-flex items-center gap-0.5">그리다<button onclick="speakKorean('그리다')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                            <span class="text-slate-400">➔</span>
+                            <span class="inline-flex items-center gap-0.5">그려요<button onclick="speakKorean('그려요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                            <span class="text-slate-400">➔</span>
+                            <span class="inline-flex items-center gap-0.5">그렸어요<button onclick="speakKorean('그렸어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                        </p>
                         <p class="text-sm font-semibold text-slate-700">畫（原形 ➔ 現在式 ➔ 過去式「畫過了」）</p>
                         <div class="bg-indigo-50/60 p-3 rounded-lg border border-indigo-100 text-sm text-slate-700 space-y-1">
                             <p>• <strong>그림 (n.)</strong>：圖畫（詞幹 그리 ＋ 名詞化 <strong>-ㅁ</strong>）</p>
@@ -594,9 +605,10 @@
                                 <span>• <strong>추다</strong>(跳) ➔ <strong>춤</strong>(舞蹈) ➔ <strong>춤을 추다</strong></span>
                                 <button onclick="speakKorean('춤을 추다')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
                             </div>
-                            <div class="flex items-center justify-between">
-                                <span>• <strong>웃다</strong>(笑) ➔ <strong>웃음</strong>(笑容) / <strong>울다</strong>(哭) ➔ <strong>울음</strong>(哭聲)</span>
-                                <button onclick="speakKorean('웃음')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span class="inline-flex items-center gap-0.5">• <strong>웃다</strong>(笑) ➔ <strong>웃음</strong>(笑容)<button onclick="speakKorean('웃음')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                                <span class="text-slate-300">/</span>
+                                <span class="inline-flex items-center gap-0.5"><strong>울다</strong>(哭) ➔ <strong>울음</strong>(哭聲)<button onclick="speakKorean('울음')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
                             </div>
                         </div>
                     </div>
@@ -714,12 +726,13 @@
                                 </div>
                                 <button onclick="speakKorean('덜 맵게 해 주세요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
                             </div>
-                            <div class="bg-white p-3 rounded-lg border border-purple-100 flex items-center justify-between gap-1">
-                                <div>
-                                    <p class="font-bold text-slate-900 text-base">짜요 / 달아요</p>
-                                    <p class="text-slate-600">鹹（짜다）／甜（달다）</p>
-                                </div>
-                                <button onclick="speakKorean('짜요, 달아요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            <div class="bg-white p-3 rounded-lg border border-purple-100">
+                                <p class="font-bold text-slate-900 text-base flex flex-wrap items-center gap-1">
+                                    <span class="inline-flex items-center gap-0.5">짜요<button onclick="speakKorean('짜요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                                    <span class="text-slate-300 font-normal">/</span>
+                                    <span class="inline-flex items-center gap-0.5">달아요<button onclick="speakKorean('달아요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span>
+                                </p>
+                                <p class="text-slate-600">鹹（짜다）／甜（달다）</p>
                             </div>
                             <div class="bg-white p-3 rounded-lg border border-purple-100 flex items-center justify-between gap-1">
                                 <div>
@@ -885,7 +898,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">好吃、美味</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">맛있어요</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">맛있어요<button onclick="speakKorean('맛있어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-slate-600">雙發音 <code>[마싣따 / 마딛따]</code>；敬語讀 <code>[마시써요]</code></td>
                             </tr>
                             <tr class="hover:bg-rose-50/40 transition-colors">
@@ -896,7 +909,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">不好吃、難吃</td>
-                                <td class="py-3 px-4 font-bold text-rose-800">맛없어요</td>
+                                <td class="py-3 px-4 font-bold text-rose-800"><span class="inline-flex items-center gap-1">맛없어요<button onclick="speakKorean('맛없어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-rose-700 font-semibold">⚠️ 必考陷阱！讀 <code>[마덥따] / [마덥써요]</code>（非 마섭써요）</td>
                             </tr>
                             <tr class="hover:bg-amber-50/40 transition-colors">
@@ -907,7 +920,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">有趣、好玩（有意思）</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">재미있어요</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">재미있어요<button onclick="speakKorean('재미있어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-slate-600">口語常縮寫成 <strong>재밌어요</strong></td>
                             </tr>
                             <tr class="hover:bg-amber-50/40 transition-colors">
@@ -918,7 +931,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">無聊、沒趣</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">재미없어요</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">재미없어요<button onclick="speakKorean('재미없어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-slate-600">反義配對：<code>재미있다 ↔ 재미없다</code></td>
                             </tr>
                             <tr class="hover:bg-amber-50/40 transition-colors">
@@ -929,8 +942,8 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">貴、昂貴</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">비싸요</td>
-                                <td class="py-3 px-4 text-slate-600">硬音 <code>ㅆ</code> 氣音短促有力</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">비싸요<button onclick="speakKorean('비싸요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
+                                <td class="py-3 px-4 text-slate-600">硬音 <code>ㅆ</code> 緊促有力</td>
                             </tr>
                             <tr class="hover:bg-amber-50/40 transition-colors">
                                 <td class="py-3 px-4">
@@ -940,7 +953,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">便宜</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">싸요</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">싸요<button onclick="speakKorean('싸요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-slate-600">反義配對：<code>비싸다 ↔ 싸다</code></td>
                             </tr>
                             <tr class="hover:bg-amber-50/40 transition-colors">
@@ -951,7 +964,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">多、豐富</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">많아요</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">많아요<button onclick="speakKorean('많아요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-slate-600">原形送氣 <code>[만타]</code>；敬語 <code>ㅎ</code> 脫落讀 <code>[마나요]</code></td>
                             </tr>
                             <tr class="hover:bg-amber-50/40 transition-colors">
@@ -962,7 +975,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">好、不錯</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">좋아요</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">좋아요<button onclick="speakKorean('좋아요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-slate-600">原形送氣 <code>[조타]</code>；敬語讀 <code>[조아요]</code></td>
                             </tr>
                             <tr class="hover:bg-amber-50/40 transition-colors">
@@ -973,7 +986,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">親切、友善</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">친절해요</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">친절해요<button onclick="speakKorean('친절해요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-slate-600">漢字詞「親切」；常形容店員 <code>직원이 친절해요</code></td>
                             </tr>
                             <tr class="hover:bg-amber-50/40 transition-colors">
@@ -984,7 +997,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3 px-4 text-sm sm:text-base font-semibold text-slate-800">乾淨、整潔</td>
-                                <td class="py-3 px-4 font-bold text-indigo-900">깨끗해요</td>
+                                <td class="py-3 px-4 font-bold text-indigo-900"><span class="inline-flex items-center gap-1">깨끗해요<button onclick="speakKorean('깨끗해요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></span></td>
                                 <td class="py-3 px-4 text-slate-600">收音 <code>ㅅ</code> 與 <code>ㅎ</code> 合併送氣讀 <code>[깨끄태요]</code></td>
                             </tr>
                         </tbody>
@@ -1086,7 +1099,7 @@
                             <div>
                                 <p class="text-lg sm:text-xl font-bold text-slate-900">자주</p>
                                 <p class="text-sm sm:text-base font-semibold text-teal-800">經常、常常（頻率副詞）</p>
-                                <p class="text-sm text-slate-600 mt-0.5">例：여기에 <strong>자주</strong> 와요.</p>
+                                <p class="text-sm text-slate-600 mt-0.5 flex items-center gap-1">例：여기에 <strong>자주</strong> 와요.<button onclick="speakKorean('여기에 자주 와요.')" class="no-print p-0.5 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊聽例句發音"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></p>
                             </div>
                             <button onclick="speakKorean('자주')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
                         </div>
@@ -1095,9 +1108,9 @@
                             <div>
                                 <p class="text-lg sm:text-xl font-bold text-slate-900">직원 <span class="text-sm font-normal text-slate-500">[지권]</span></p>
                                 <p class="text-sm sm:text-base font-semibold text-teal-800">職員、店員（漢字「職員」）</p>
-                                <p class="text-sm text-slate-600 mt-0.5">例：<strong>직원이</strong> 친절해요.（店員很親切）</p>
+                                <p class="text-sm text-slate-600 mt-0.5 flex items-center gap-1">例：<strong>직원이</strong> 친절해요.（店員很親切）<button onclick="speakKorean('직원이 친절해요.')" class="no-print p-0.5 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊聽例句發音"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></p>
                             </div>
-                            <button onclick="speakKorean('직원이 친절해요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            <button onclick="speakKorean('직원')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
                         </div>
                     </div>
                 </div>
