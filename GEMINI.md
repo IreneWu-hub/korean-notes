@@ -83,8 +83,9 @@
    - `particles.mdx`：格助詞、副詞格助詞、輔助詞
    - `numbers.mdx`：韓語固有數詞、量詞單位與指示系統
    - `vocabulary.mdx`：依生活與旅遊情境分類的高頻單字庫（搭配 `<VocabTable />` 支援點擊發音、遮韓文／遮中文自測、隨機洗牌與區塊連播）
+   - `travel.mdx`：依「出發交通 ➔ 餐廳點餐 ➔ 住宿購物退稅 ➔ 緊急求助」四大場景彙整的旅遊實境會話與詞彙專區
 2. **目前資料庫統整進度**：
-   - **已統整收錄課堂**：**Lesson 01 ~ Lesson 17**
+   - **已統整收錄課堂**：**Lesson 01 ~ Lesson 18**
    - **待更新收錄課堂**：**暫無（累積數堂課後再進行下一批次統整）**
    - 每隔數堂課進行批次抽精華更新時，必須同步更新 `docs/reference/index.mdx` 與本段進度記錄。
 3. **詳細規範參考**：[.agents/skills/korean-reference-updater/SKILL.md](file:///c:/Users/Irene/Documents/_Project/korean-notes/.agents/skills/korean-reference-updater/SKILL.md)。
