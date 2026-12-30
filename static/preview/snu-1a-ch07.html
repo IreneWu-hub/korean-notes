@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>課前預習 · 單元 7：시간（時間）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* 單字自測遮罩樣式 */
+        .mask-zh .v-zh,
+        .mask-ko .v-ko {
+            background-color: #e2e8f0;
+            color: transparent !important;
+            border-radius: 0.375rem;
+            user-select: none;
+            position: relative;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .mask-zh .v-zh::after,
+        .mask-ko .v-ko::after {
+            content: '點擊顯示';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .vocab-card.is-revealed .v-zh,
+        .vocab-card.is-revealed .v-ko {
+            background-color: transparent;
+            color: inherit !important;
+        }
+        .vocab-card.is-revealed .v-zh::after,
+        .vocab-card.is-revealed .v-ko::after {
+            display: none;
+        }
+
+        /* 暖身回答盲測遮罩 */
+        .hide-answer .warmup-ans {
+            filter: blur(6px);
+            user-select: none;
+            transition: filter 0.2s ease;
+        }
+        .hide-answer .warmup-ans.is-revealed {
+            filter: none;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 1.2cm;
+            }
+            body {
+                background-color: white;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break-avoid {
+                page-break-inside: avoid;
+            }
+            .print-no-shadow {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0;
+            }
+            .mask-zh .v-zh,
+            .mask-ko .v-ko {
+                background-color: transparent !important;
+                color: inherit !important;
+            }
+            .mask-zh .v-zh::after,
+            .mask-ko .v-ko::after {
+                display: none !important;
+            }
+            .hide-answer .warmup-ans {
+                filter: none !important;
+            }
+        }
+    </style>
+    <script>
+        function speakKorean(text, event) {
+            if (event) event.stopPropagation();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ko-KR';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('您的瀏覽器不支援語音發音功能。');
+            }
+        }
+    </script>
+</head>
+<body class="antialiased pb-12">
+
+    <!-- 側邊章節導覽 (僅寬螢幕 / 開新分頁時顯示) -->
+    <nav aria-label="章節導覽" class="no-print hidden xl:block fixed top-24 right-4 2xl:right-10 w-48 z-30">
+        <div class="bg-white/90 backdrop-blur-sm rounded-xl border border-amber-100 shadow-sm p-3">
+            <div class="text-xs font-bold text-amber-900 mb-2 pb-1.5 border-b border-amber-100 flex items-center gap-1.5">
+                <span>📑</span>
+                <span>章節導覽</span>
+            </div>
+            <ul id="side-nav-list" class="space-y-1 text-xs">
+                <li>
+                    <a href="#section-1" data-target="section-1" class="side-nav-link block px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-amber-50 hover:text-amber-800 transition-colors">
+                        <span class="font-bold block">⏰ 第一單元</span>
+                        <span class="text-[11px] text-slate-400 block truncate">互動時鐘・부터~까지</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#section-2" data-target="section-2" class="side-nav-link block px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-amber-50 hover:text-amber-800 transition-colors">
+                        <span class="font-bold block">⚡ 第二單元</span>
+                        <span class="text-[11px] text-slate-400 block truncate">-고・過去式與縮約</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#section-3" data-target="section-3" class="side-nav-link block px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-amber-50 hover:text-amber-800 transition-colors">
+                        <span class="font-bold block">📚 第三單元</span>
+                        <span class="text-[11px] text-slate-400 block truncate">核心單字・遮罩自測</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#section-4" data-target="section-4" class="side-nav-link block px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-amber-50 hover:text-amber-800 transition-colors">
+                        <span class="font-bold block">🔊 第四單元</span>
+                        <span class="text-[11px] text-slate-400 block truncate">硬音化・短文精讀・檢核</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="mt-2 pt-2 border-t border-amber-100">
+                <a href="#" class="block px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-700 hover:bg-amber-50 transition-colors text-center">
+                    ⬆️ 回到頂部
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+
+        <!-- 頁首 -->
+        <div class="mb-6 border-b-2 border-amber-500 pb-4">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                    🌱 課前預習專區
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                    新首爾大學韓國語+ 1A
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">
+                    ⏱️ 預習約 10 分鐘
+                </span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
+                單元 7：시간（時間）
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 font-medium mt-2">
+                <span class="font-bold text-amber-800">7-1</span> 보통 몇 시에 일어나요?
+                <span class="mx-2 text-slate-300">|</span>
+                <span class="font-bold text-emerald-800">7-2</span> 어제 한강공원에 갔어요
+            </p>
+            <p class="text-sm text-slate-500 mt-1">
+                教材範圍：課本 p.174–187 · 文法與表現 p.28–31
+            </p>
+        </div>
+
+        <!-- 🎯 本單元預習重點與導覽 (緊湊窄版目錄) -->
+        <div class="bg-amber-50/70 rounded-xl p-3.5 sm:p-4 mb-8 print-no-shadow page-break-avoid border-l-4 border-amber-500 shadow-sm">
+            <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-amber-100">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-lg">🎯</span>
+                    <h2 class="text-base sm:text-lg font-bold text-amber-950">本單元預習重點與導覽</h2>
+                </div>
+                <span class="text-xs text-amber-800 font-semibold bg-white px-2.5 py-0.5 rounded-full border border-amber-200 hidden sm:inline-block">
+                    互動時鐘 × 單字遮罩自測 × 短文精讀
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                <a href="#section-1" class="group flex items-center justify-between p-2.5 bg-white/90 hover:bg-white rounded-lg border border-amber-100 hover:border-amber-400 hover:shadow-sm transition-all">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900 group-hover:bg-amber-600 group-hover:text-white transition-colors flex-shrink-0">
+                            ⏰ 第一單元
+                        </span>
+                        <div class="min-w-0">
+                            <span class="font-bold text-slate-800 text-sm group-hover:text-amber-800 transition-colors block truncate">
+                                時間表達與起訖範圍
+                            </span>
+                            <span class="text-sm text-slate-500 block truncate">互動時鐘・부터~까지 vs 에서~까지</span>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all text-sm font-bold ml-1.5 flex-shrink-0">➔</span>
+                </a>
+
+                <a href="#section-2" class="group flex items-center justify-between p-2.5 bg-white/90 hover:bg-white rounded-lg border border-amber-100 hover:border-rose-400 hover:shadow-sm transition-all">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-900 group-hover:bg-rose-600 group-hover:text-white transition-colors flex-shrink-0">
+                            ⚡ 第二單元
+                        </span>
+                        <div class="min-w-0">
+                            <span class="font-bold text-slate-800 text-sm group-hover:text-rose-800 transition-colors block truncate">
+                                動作先後 -고 與過去式
+                            </span>
+                            <span class="text-sm text-slate-500 block truncate">順序顛倒對比・母音縮約公式・名詞過去</span>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 group-hover:text-rose-600 group-hover:translate-x-0.5 transition-all text-sm font-bold ml-1.5 flex-shrink-0">➔</span>
+                </a>
+
+                <a href="#section-3" class="group flex items-center justify-between p-2.5 bg-white/90 hover:bg-white rounded-lg border border-amber-100 hover:border-blue-400 hover:shadow-sm transition-all">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-900 group-hover:bg-blue-600 group-hover:text-white transition-colors flex-shrink-0">
+                            📚 第三單元
+                        </span>
+                        <div class="min-w-0">
+                            <span class="font-bold text-slate-800 text-sm group-hover:text-blue-800 transition-colors block truncate">
+                                7-1 &amp; 7-2 核心單字（附自測）
+                            </span>
+                            <span class="text-sm text-slate-500 block truncate">作息動線・反義副詞・하다 vs 치다</span>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all text-sm font-bold ml-1.5 flex-shrink-0">➔</span>
+                </a>
+
+                <a href="#section-4" class="group flex items-center justify-between p-2.5 bg-white/90 hover:bg-white rounded-lg border border-amber-100 hover:border-emerald-400 hover:shadow-sm transition-all">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-900 group-hover:bg-emerald-600 group-hover:text-white transition-colors flex-shrink-0">
+                            🔊 第四單元
+                        </span>
+                        <div class="min-w-0">
+                            <span class="font-bold text-slate-800 text-sm group-hover:text-emerald-800 transition-colors block truncate">
+                                硬音化 2・短文精讀與檢核
+                            </span>
+                            <span class="text-sm text-slate-500 block truncate">다니엘의 일기 拆解・開口暖身盲測</span>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all text-sm font-bold ml-1.5 flex-shrink-0">➔</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 第一單元：時間表達 시간 與 名부터 名까지 -->
+        <!-- ========================================================= -->
+        <section id="section-1" class="mb-14 scroll-mt-8">
+            <div class="flex items-center gap-2.5 mb-5 pb-2 border-b-2 border-amber-200">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold">第一單元</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900">⏰ 時間表達 시간 與 起訖範圍 부터～까지</h2>
+            </div>
+
+            <!-- 1-1: 시간 公式 + 互動時鐘練習器 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6 page-break-avoid print-no-shadow">
+                <div class="bg-amber-50/80 px-5 py-3.5 border-b border-amber-100 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-bold text-amber-950">1. 時間讀法公式與互動時鐘練習器</h3>
+                    <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900">文法書 p.28</span>
+                </div>
+
+                <div class="p-5 space-y-5">
+                    <!-- 三大核心口訣 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                        <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200">
+                            <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold mb-1">點（시）＝ 固有數詞</span>
+                            <p class="text-lg sm:text-xl font-bold text-slate-900">한 · 두 · 세 · 네 시</p>
+                            <p class="text-sm text-slate-600 mt-1">1～4 與 11、12 必用縮短形</p>
+                        </div>
+                        <div class="bg-blue-50/70 rounded-xl p-3.5 border border-blue-200">
+                            <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-900 text-xs font-bold mb-1">分（분）＝ 漢字數詞</span>
+                            <p class="text-lg sm:text-xl font-bold text-slate-900">일 · 오 · 십 · 이십 분</p>
+                            <p class="text-sm text-slate-600 mt-1">分鐘數字直接套用漢字數詞</p>
+                        </div>
+                        <div class="bg-emerald-50/70 rounded-xl p-3.5 border border-emerald-200">
+                            <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold mb-1">30 分（半）可簡稱</span>
+                            <p class="text-lg sm:text-xl font-bold text-emerald-800">삼십 분 ＝ 반</p>
+                            <p class="text-sm text-slate-600 mt-1">例：세 시 삼십 분 ＝ 세 시 반</p>
+                        </div>
+                    </div>
+
+                    <!-- 互動時鐘練習器 (no-print) -->
+                    <div class="no-print bg-gradient-to-br from-amber-50 via-white to-indigo-50/60 rounded-xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-sm sm:text-base font-bold text-amber-950">🎛️ 互動時鐘讀法練習器（點選「時／分」立即組合發音）</span>
+                            <button type="button" onclick="randomClock()" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 transition-colors">
+                                🎲 隨機出題
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <!-- 左側：數字時鐘顯示與朗讀 -->
+                            <div class="md:col-span-5 bg-slate-900 text-white rounded-xl p-4 text-center shadow-inner">
+                                <div id="clock-digital" class="text-3xl sm:text-4xl font-black tracking-widest text-amber-300 font-mono">05:30</div>
+                                <div id="clock-ko" class="text-xl sm:text-2xl font-bold text-white mt-2">다섯 시 삼십 분</div>
+                                <div id="clock-alt" class="text-sm font-semibold text-emerald-300 mt-1">＝ 다섯 시 반</div>
+                                <div id="clock-pron" class="text-xs font-bold text-amber-200 bg-amber-900/50 rounded-full px-2.5 py-0.5 inline-block mt-2">⚠️ 硬音化：[다섣씨]</div>
+                                <div class="mt-3 flex flex-wrap justify-center gap-2">
+                                    <button type="button" id="clock-speak-btn" onclick="speakClock(false)" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold rounded-full transition-colors">
+                                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                                        朗讀時間
+                                    </button>
+                                    <button type="button" id="clock-speak-alt-btn" onclick="speakClock(true)" class="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-full transition-colors">
+                                        朗讀「반」
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 右側：時 / 分選擇鈕 -->
+                            <div class="md:col-span-7 space-y-3">
+                                <div>
+                                    <p class="text-xs font-bold text-amber-900 mb-1.5">選擇小時（固有數詞 시）：</p>
+                                    <div id="hour-btns" class="grid grid-cols-6 gap-1.5"></div>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-blue-900 mb-1.5">選擇分鐘（漢字數詞 분）：</p>
+                                    <div id="min-btns" class="grid grid-cols-6 gap-1.5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1:00 ~ 12:00 精簡速查列 (亦供列印使用) -->
+                    <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                        <p class="text-sm font-bold text-slate-700 mb-2">🕐 1～12 整點固有數詞速查表（點任一格發音）</p>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-sm">
+                            <button onclick="speakKorean('한 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">1時</span><span class="font-bold text-slate-900 text-base">한 시</span></button>
+                            <button onclick="speakKorean('두 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">2時</span><span class="font-bold text-slate-900 text-base">두 시</span></button>
+                            <button onclick="speakKorean('세 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">3時</span><span class="font-bold text-slate-900 text-base">세 시</span></button>
+                            <button onclick="speakKorean('네 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">4時</span><span class="font-bold text-slate-900 text-base">네 시</span></button>
+                            <button onclick="speakKorean('다섯 시')" class="px-2.5 py-2 bg-amber-50/70 hover:bg-amber-100 border border-amber-300 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-rose-700 block">5時 [다섣씨]</span><span class="font-bold text-slate-900 text-base">다섯 시</span></button>
+                            <button onclick="speakKorean('여섯 시')" class="px-2.5 py-2 bg-amber-50/70 hover:bg-amber-100 border border-amber-300 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-rose-700 block">6時 [여섣씨]</span><span class="font-bold text-slate-900 text-base">여섯 시</span></button>
+                            <button onclick="speakKorean('일곱 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">7時</span><span class="font-bold text-slate-900 text-base">일곱 시</span></button>
+                            <button onclick="speakKorean('여덟 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">8時 [여덜씨]</span><span class="font-bold text-slate-900 text-base">여덟 시</span></button>
+                            <button onclick="speakKorean('아홉 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">9時</span><span class="font-bold text-slate-900 text-base">아홉 시</span></button>
+                            <button onclick="speakKorean('열 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">10時</span><span class="font-bold text-slate-900 text-base">열 시</span></button>
+                            <button onclick="speakKorean('열한 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">11時</span><span class="font-bold text-slate-900 text-base">열한 시</span></button>
+                            <button onclick="speakKorean('열두 시')" class="px-2.5 py-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-lg text-left transition-colors"><span class="text-xs font-bold text-amber-700 block">12時</span><span class="font-bold text-slate-900 text-base">열두 시</span></button>
+                        </div>
+                    </div>
+
+                    <!-- 時間助詞：에 vs 쯤(에) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <div class="bg-slate-50 rounded-xl p-4 border-t-4 border-amber-500 border-x border-b border-slate-200">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900">確切時間點＋에</span>
+                                <button onclick="speakKorean('저는 한 시에 밥을 먹어요.')" class="no-print inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-full transition-colors">
+                                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                                    朗讀
+                                </button>
+                            </div>
+                            <p class="text-lg sm:text-xl font-bold text-slate-900">저는 한 시<span class="text-amber-700">에</span> 밥을 먹어요.</p>
+                            <p class="text-sm sm:text-base font-semibold text-slate-600 mt-1">我一點吃飯。</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border-t-4 border-indigo-500 border-x border-b border-slate-200">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-900">大約時間＋쯤(에)</span>
+                                <button onclick="speakKorean('열두 시쯤에 자요.')" class="no-print inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-full transition-colors">
+                                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                                    朗讀
+                                </button>
+                            </div>
+                            <p class="text-lg sm:text-xl font-bold text-slate-900">열두 시<span class="text-indigo-700">쯤(에)</span> 자요.</p>
+                            <p class="text-sm sm:text-base font-semibold text-slate-600 mt-1">大約十二點睡覺。（에 可省略）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1-2: 名부터 名까지 + 舊課連結辨析 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden page-break-avoid print-no-shadow">
+                <div class="bg-amber-50/80 px-5 py-3.5 border-b border-amber-100 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-bold text-amber-950">2. 起訖與範圍：명사+부터 명사+까지（從……到……）</h3>
+                    <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900">文法書 p.29</span>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        <span class="font-bold text-amber-800">「부터」</span> 表開始、<span class="font-bold text-emerald-800">「까지」</span> 表結束；可同時使用，也可單獨使用。主要接<span class="font-bold">時間名詞</span>，也可表示章節、頁數等範圍。
+                    </p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-bold">用法</th>
+                                    <th class="py-2.5 px-3 font-bold">課本例句</th>
+                                    <th class="py-2.5 px-3 font-bold">中文意思</th>
+                                    <th class="py-2.5 px-3 font-bold text-center w-16 no-print">發音</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm sm:text-base">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900 whitespace-nowrap">起＋訖</span></td>
+                                    <td class="py-3 px-3 font-bold text-lg text-slate-900">아홉 시<span class="text-amber-700">부터</span> 여섯 시<span class="text-emerald-700">까지</span> 일해요.</td>
+                                    <td class="py-3 px-3 text-slate-700 font-semibold">從九點工作到六點。</td>
+                                    <td class="py-3 px-3 text-center no-print"><button onclick="speakKorean('아홉 시부터 여섯 시까지 일해요.')" class="p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-900 whitespace-nowrap">單用 부터</span></td>
+                                    <td class="py-3 px-3 font-bold text-lg text-slate-900">내일<span class="text-amber-700">부터</span> 학교에 갈 거예요.</td>
+                                    <td class="py-3 px-3 text-slate-700 font-semibold">從明天起要去學校。</td>
+                                    <td class="py-3 px-3 text-center no-print"><button onclick="speakKorean('내일부터 학교에 갈 거예요.')" class="p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-900 whitespace-nowrap">單用 까지</span></td>
+                                    <td class="py-3 px-3 font-bold text-lg text-slate-900">몇 시<span class="text-emerald-700">까지</span> 일해요?</td>
+                                    <td class="py-3 px-3 text-slate-700 font-semibold">工作到幾點？</td>
+                                    <td class="py-3 px-3 text-center no-print"><button onclick="speakKorean('몇 시까지 일해요?')" class="p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-xs font-bold bg-purple-100 text-purple-900 whitespace-nowrap">範圍</span></td>
+                                    <td class="py-3 px-3 font-bold text-lg text-slate-900">1과<span class="text-amber-700">부터</span> 8과<span class="text-emerald-700">까지</span> 공부해요.</td>
+                                    <td class="py-3 px-3 text-slate-700 font-semibold">從第 1 課學到第 8 課。</td>
+                                    <td class="py-3 px-3 text-center no-print"><button onclick="speakKorean('일과부터 팔과까지 공부해요.')" class="p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 舊課連結：易混淆辨析 -->
+                    <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-200">
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-600 text-white">💡 舊課連結辨析</span>
+                            <span class="text-sm sm:text-base font-bold text-indigo-950">中文都翻「從～到～」，韓文起點助詞不一樣！</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+                            <div class="bg-white rounded-lg p-3 border border-amber-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">時間・範圍起點 ➔ 부터</span>
+                                    <p class="font-bold text-slate-900 mt-1.5">월요일<span class="text-amber-700">부터</span> 금요일까지</p>
+                                    <p class="text-sm text-slate-600">從星期一到星期五</p>
+                                </div>
+                                <button onclick="speakKorean('월요일부터 금요일까지')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 border border-blue-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded">地點・距離起點 ➔ 에서</span>
+                                    <p class="font-bold text-slate-900 mt-1.5">집<span class="text-blue-700">에서</span> 학교까지</p>
+                                    <p class="text-sm text-slate-600">從家裡到學校（已學過！）</p>
+                                </div>
+                                <button onclick="speakKorean('집에서 학교까지')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 第二單元：核心文法 動-고 與 過去式 -았어요/었어요 -->
+        <!-- ========================================================= -->
+        <section id="section-2" class="mb-14 scroll-mt-8">
+            <div class="flex items-center gap-2.5 mb-5 pb-2 border-b-2 border-rose-200">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">第二單元</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900">⚡ 核心文法：동사-고 與 過去式 -았어요/었어요</h2>
+            </div>
+
+            <!-- 2-1: 動-고 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6 page-break-avoid print-no-shadow">
+                <div class="bg-rose-50/80 px-5 py-3.5 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-bold text-rose-950">1. 連接詞尾：동사-고（動作先後順序 ／ 事實並列）</h3>
+                    <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-900">文法書 p.30</span>
+                </div>
+
+                <div class="p-5 space-y-5">
+                    <!-- 用法 A：順序顛倒對比 -->
+                    <div class="bg-rose-50/60 rounded-xl p-4 border border-rose-200">
+                        <p class="text-sm sm:text-base font-bold text-rose-950 mb-3">
+                            ⚠️ 用法 A：動作<span class="underline">依序發生</span>（接動詞詞幹）— 前後順序顛倒，意思完全不同！
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="bg-white rounded-xl p-4 border border-rose-200 flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-900 text-xs font-bold mb-1.5">🚿 先洗澡 ➔ 🍚 再吃飯</span>
+                                    <p class="text-lg sm:text-xl font-bold text-slate-900">샤워하<span class="text-rose-600">고</span> 밥을 먹어요.</p>
+                                    <p class="text-sm sm:text-base font-semibold text-slate-600 mt-1">洗完澡後吃飯。</p>
+                                </div>
+                                <button onclick="speakKorean('샤워하고 밥을 먹어요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border border-rose-200 flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold mb-1.5">🍚 先吃飯 ➔ 🚿 再洗澡</span>
+                                    <p class="text-lg sm:text-xl font-bold text-slate-900">밥을 먹<span class="text-rose-600">고</span> 샤워해요.</p>
+                                    <p class="text-sm sm:text-base font-semibold text-slate-600 mt-1">吃完飯後洗澡。</p>
+                                </div>
+                                <button onclick="speakKorean('밥을 먹고 샤워해요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-rose-200/70 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm sm:text-base">
+                            <div class="bg-white rounded-lg px-3.5 py-2.5 border border-rose-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="font-bold text-slate-900 block">영화를 보고 숙제해요.</span>
+                                    <span class="text-sm text-slate-600">看電影然後寫作業。</span>
+                                </div>
+                                <button onclick="speakKorean('영화를 보고 숙제해요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            </div>
+                            <div class="bg-white rounded-lg px-3.5 py-2.5 border border-rose-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="font-bold text-slate-900 block">시험이 끝나고 뭐 할 거예요?</span>
+                                    <span class="text-sm text-slate-600">考試結束後要做什麼？</span>
+                                </div>
+                                <button onclick="speakKorean('시험이 끝나고 뭐 할 거예요?')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 用法 B：並列 -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                        <p class="text-sm sm:text-base font-bold text-slate-900 mb-2.5">
+                            ✨ 用法 B：單純<span class="underline">並列事實或狀態</span>（可接動詞或形容詞詞幹，順序不影響語意）
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="bg-white rounded-lg p-3.5 border border-slate-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-lg font-bold text-slate-900">방이 깨끗하<span class="text-rose-600">고</span> 좋아요.</p>
+                                    <p class="text-sm sm:text-base font-semibold text-slate-600">房間乾淨又好。</p>
+                                </div>
+                                <button onclick="speakKorean('방이 깨끗하고 좋아요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            </div>
+                            <div class="bg-white rounded-lg p-3.5 border border-slate-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-lg font-bold text-slate-900">나나 씨는 공부하<span class="text-rose-600">고</span> 엥흐 씨는 커피를 마셔요.</p>
+                                    <p class="text-sm sm:text-base font-semibold text-slate-600">娜娜在讀書，恩和在喝咖啡。</p>
+                                </div>
+                                <button onclick="speakKorean('나나 씨는 공부하고 엥흐 씨는 커피를 마셔요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-2.5">
+                            🔑 <span class="font-bold text-rose-800">時態小技巧</span>：用 <code class="font-bold">-고</code> 連接兩個動作時，過去式只要加在<span class="font-bold">最後一個動詞</span>就好（例：<span class="font-bold text-slate-900">밥을 먹고 농구했어요.</span>，不需寫成 먹었고）。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2-2: 過去式 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden page-break-avoid print-no-shadow">
+                <div class="bg-rose-50/80 px-5 py-3.5 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-bold text-rose-950">2. 過去式變化：동사/형용사 -았어요/었어요</h3>
+                    <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-900">文法書 p.31</span>
+                </div>
+
+                <div class="p-5 space-y-5">
+                    <!-- 一句口訣 -->
+                    <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200 text-sm sm:text-base">
+                        <span class="font-bold text-amber-950">🔑 轉換秘訣：</span>跟現在式 <code class="font-bold">-아요 / -어요 / 해요</code> 規則完全相同，只要把底下的收音加上 <span class="font-bold text-rose-700">「ㅆ」</span>（再接 <code class="font-bold">어요</code>）就變成過去式！
+                    </div>
+
+                    <!-- 核心規則表 -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-bold">詞幹最後母音／類型</th>
+                                    <th class="py-2.5 px-3 font-bold">接續變化</th>
+                                    <th class="py-2.5 px-3 font-bold">課本例詞 1</th>
+                                    <th class="py-2.5 px-3 font-bold">課本例詞 2</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm sm:text-base">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3 font-bold text-amber-800">ㅏ, ㅗ（陽性）</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">-았어요</span></td>
+                                    <td class="py-3 px-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-lg text-slate-900">알다 → 알았어요</span>
+                                            <button onclick="speakKorean('알았어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-lg text-slate-900">좋다 → 좋았어요</span>
+                                            <button onclick="speakKorean('좋았어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3 font-bold text-blue-800">其他母音（陰性）</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 font-bold">-었어요</span></td>
+                                    <td class="py-3 px-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-lg text-slate-900">먹다 → 먹었어요</span>
+                                            <button onclick="speakKorean('먹었어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-lg text-slate-900">맛있다 → 맛있었어요</span>
+                                            <button onclick="speakKorean('맛있었어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3 font-bold text-emerald-800">하다 結尾</td>
+                                    <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold">했어요</span></td>
+                                    <td class="py-3 px-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-lg text-slate-900">공부하다 → 공부했어요</span>
+                                            <button onclick="speakKorean('공부했어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-lg text-slate-900">깨끗하다 → 깨끗했어요</span>
+                                            <button onclick="speakKorean('깨끗했어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 三大母音縮約公式卡片（按原理分組，一看就會推導！） -->
+                    <div class="bg-purple-50/70 rounded-xl p-4 border border-purple-200">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-xs font-bold bg-purple-600 text-white">📌 無收音母音縮約公式</span>
+                            <span class="text-sm sm:text-base font-bold text-purple-950">記住這 3 條縮約原理，課文動詞直接會變！</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                            <!-- ㅏ+ㅏ -->
+                            <div class="bg-white rounded-xl p-3 border border-purple-200 space-y-1.5">
+                                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold">ㅏ + 았 ➔ 았（合併）</span>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">가다 → 갔어요 <span class="font-normal text-slate-500">去</span></span><button onclick="speakKorean('갔어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">일어나다 → 일어났어요 <span class="font-normal text-slate-500">起床</span></span><button onclick="speakKorean('일어났어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">끝나다 → 끝났어요 <span class="font-normal text-slate-500">結束</span></span><button onclick="speakKorean('끝났어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                            </div>
+                            <!-- ㅗ+ㅏ -->
+                            <div class="bg-white rounded-xl p-3 border border-purple-200 space-y-1.5">
+                                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-900 text-xs font-bold">ㅗ + 았 ➔ 왔（縮合）</span>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">오다 → 왔어요 <span class="font-normal text-slate-500">來</span></span><button onclick="speakKorean('왔어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">보다 → 봤어요 <span class="font-normal text-slate-500">看</span></span><button onclick="speakKorean('봤어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">쉬다 → 쉬었어요 <span class="font-normal text-slate-500">休息(不縮)</span></span><button onclick="speakKorean('쉬었어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                            </div>
+                            <!-- ㅣ+ㅓ -->
+                            <div class="bg-white rounded-xl p-3 border border-purple-200 space-y-1.5">
+                                <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-900 text-xs font-bold">ㅣ + 었 ➔ 였（縮合）</span>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">빌리다 → 빌렸어요 <span class="font-normal text-slate-500">借</span></span><button onclick="speakKorean('빌렸어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">마시다 → 마셨어요 <span class="font-normal text-slate-500">喝</span></span><button onclick="speakKorean('마셨어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div class="flex items-center justify-between"><span class="font-bold text-slate-900">가르치다 → 가르쳤어요 <span class="font-normal text-slate-500">教</span></span><button onclick="speakKorean('가르쳤어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 名詞過去式 & 否定（全部配發音鈕！） -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <div class="bg-slate-50 rounded-xl p-4 border-t-4 border-amber-500 border-x border-b border-slate-200 space-y-2">
+                            <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900">名詞有收音＋이었어요</span>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-base sm:text-lg font-bold text-slate-900">선생님이었어요</span>
+                                <button onclick="speakKorean('선생님이었어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                            </div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-base sm:text-lg font-bold text-slate-900">월요일이었어요</span>
+                                <button onclick="speakKorean('월요일이었어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border-t-4 border-blue-500 border-x border-b border-slate-200 space-y-2">
+                            <span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-900">名詞無收音＋였어요</span>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-base sm:text-lg font-bold text-slate-900">기자였어요</span>
+                                <button onclick="speakKorean('기자였어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                            </div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-base sm:text-lg font-bold text-slate-900">가수였어요</span>
+                                <button onclick="speakKorean('가수였어요')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border-t-4 border-rose-500 border-x border-b border-slate-200 space-y-2">
+                            <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-900">過去否定：안＋過去式</span>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-base sm:text-lg font-bold text-slate-900">아니요. 안 했어요.</span>
+                                <button onclick="speakKorean('아니요. 안 했어요.')" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                            </div>
+                            <p class="text-sm text-slate-600">不，沒做。（不說 안 해요）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 第三單元：7-1 & 7-2 核心單字全覽（附遮罩自測！） -->
+        <!-- ========================================================= -->
+        <section id="section-3" class="mb-14 scroll-mt-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-2 border-b-2 border-blue-200">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">第三單元</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-900">📚 核心單字系統記憶（7-1 &amp; 7-2）</h2>
+                </div>
+
+                <!-- 單字遮罩自測切換列 -->
+                <div class="no-print inline-flex items-center gap-1 bg-slate-100 p-1 rounded-full border border-slate-200" role="group" aria-label="單字自測模式">
+                    <button type="button" data-mask="none" onclick="setVocabMask('none')" class="mask-btn px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow-sm transition-colors">全部顯示</button>
+                    <button type="button" data-mask="zh" onclick="setVocabMask('zh')" class="mask-btn px-3 py-1 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors">🙈 遮中文自測</button>
+                    <button type="button" data-mask="ko" onclick="setVocabMask('ko')" class="mask-btn px-3 py-1 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors">🙉 遮韓文自測</button>
+                </div>
+            </div>
+
+            <div id="vocab-zone">
+                <!-- 3-1: 7-1 早晨到晚上的作息動線 + 反義副詞 -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6 page-break-avoid print-no-shadow">
+                    <div class="bg-blue-50/80 px-5 py-3.5 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-bold text-blue-950">1. 7-1 日常作息動線（동사 ③）與反義副詞（부사 ①）</h3>
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-900">課本 p.174–175</span>
+                    </div>
+
+                    <div class="p-5 space-y-5">
+                        <!-- 8 個作息動詞：按一天作息順序＋編號 -->
+                        <div>
+                            <p class="text-sm font-bold text-slate-700 mb-2.5">🌅 跟著早晨到晚上的流程記 8 個動詞（開啟自測後點擊卡片可翻看）</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-blue-700">① 🛏️</span>
+                                        <button onclick="speakKorean('일어나다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <span class="v-ko text-lg sm:text-xl font-bold text-slate-900 block">일어나다</span>
+                                    <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">起床</span>
+                                </div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-blue-700">② 💧</span>
+                                        <button onclick="speakKorean('세수하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <span class="v-ko text-lg sm:text-xl font-bold text-slate-900 block">세수하다</span>
+                                    <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">盥洗</span>
+                                </div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-blue-700">③ 🪥</span>
+                                        <button onclick="speakKorean('이를 닦다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <span class="v-ko text-lg sm:text-xl font-bold text-slate-900 block">이를 닦다</span>
+                                    <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">刷牙</span>
+                                </div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-blue-700">④ 🚿</span>
+                                        <button onclick="speakKorean('샤워하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <span class="v-ko text-lg sm:text-xl font-bold text-slate-900 block">샤워하다</span>
+                                    <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">洗澡</span>
+                                </div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-blue-700">⑤ 👕</span>
+                                        <button onclick="speakKorean('옷을 입다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <span class="v-ko text-lg sm:text-xl font-bold text-slate-900 block">옷을 입다</span>
+                                    <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">穿衣服</span>
+                                </div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-blue-700">⑥ 💄</span>
+                                        <button onclick="speakKorean('화장하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <span class="v-ko text-lg sm:text-xl font-bold text-slate-900 block">화장하다</span>
+                                    <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">化妝</span>
+                                </div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-blue-700">⑦ 🍳</span>
+                                        <button onclick="speakKorean('요리하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <span class="v-ko text-lg sm:text-xl font-bold text-slate-900 block">요리하다</span>
+                                    <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">做菜</span>
+                                </div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-blue-700">⑧ 💬</span>
+                                        <button onclick="speakKorean('이야기하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full" title="點擊發音"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <span class="v-ko text-lg sm:text-xl font-bold text-slate-900 block">이야기하다</span>
+                                    <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">聊天</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 組反義副詞對比卡 -->
+                        <div>
+                            <p class="text-sm font-bold text-slate-700 mb-2.5">↔️ 成對記憶：核心反義副詞</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div class="flex items-center justify-between bg-amber-50/60 border border-amber-200 rounded-xl p-3 gap-2">
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer flex-1">
+                                        <div class="flex items-center gap-1">
+                                            <span class="v-ko text-lg font-bold text-slate-900">빨리</span>
+                                            <button onclick="speakKorean('빨리', event)" class="no-print p-0.5 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                        </div>
+                                        <span class="v-zh text-sm font-semibold text-slate-600 block">快地</span>
+                                    </div>
+                                    <span class="text-amber-500 font-bold text-lg flex-shrink-0">↔</span>
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer flex-1 text-right">
+                                        <div class="flex items-center justify-end gap-1">
+                                            <button onclick="speakKorean('천천히', event)" class="no-print p-0.5 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                            <span class="v-ko text-lg font-bold text-slate-900">천천히</span>
+                                        </div>
+                                        <span class="v-zh text-sm font-semibold text-slate-600 block">慢地</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between bg-blue-50/60 border border-blue-200 rounded-xl p-3 gap-2">
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer flex-1">
+                                        <div class="flex items-center gap-1">
+                                            <span class="v-ko text-lg font-bold text-slate-900">조금</span>
+                                            <button onclick="speakKorean('조금', event)" class="no-print p-0.5 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                        </div>
+                                        <span class="v-zh text-sm font-semibold text-slate-600 block">一點</span>
+                                    </div>
+                                    <span class="text-blue-500 font-bold text-lg flex-shrink-0">↔</span>
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer flex-1 text-right">
+                                        <div class="flex items-center justify-end gap-1">
+                                            <button onclick="speakKorean('많이', event)" class="no-print p-0.5 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                            <span class="v-ko text-lg font-bold text-slate-900">많이</span>
+                                        </div>
+                                        <span class="v-zh text-sm font-semibold text-slate-600 block">很多地</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between bg-emerald-50/60 border border-emerald-200 rounded-xl p-3 gap-2">
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer flex-1">
+                                        <div class="flex items-center gap-1">
+                                            <span class="v-ko text-lg font-bold text-slate-900">일찍</span>
+                                            <button onclick="speakKorean('일찍', event)" class="no-print p-0.5 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                        </div>
+                                        <span class="v-zh text-sm font-semibold text-slate-600 block">早地</span>
+                                    </div>
+                                    <span class="text-emerald-500 font-bold text-lg flex-shrink-0">↔</span>
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer flex-1 text-right">
+                                        <div class="flex items-center justify-end gap-1">
+                                            <button onclick="speakKorean('늦게', event)" class="no-print p-0.5 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                            <span class="v-ko text-lg font-bold text-slate-900">늦게</span>
+                                        </div>
+                                        <span class="v-zh text-sm font-semibold text-slate-600 block">晚地</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7-1 頁面補充詞精簡網格 -->
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                            <p class="text-sm font-bold text-slate-700 mb-2">📌 7-1 補充生詞與對話高頻詞（p.176–179）</p>
+                            <div class="flex flex-wrap gap-2 text-sm">
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">쯤</span><span class="v-zh text-slate-600">左右・大約</span><button onclick="speakKorean('쯤', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">요가</span><span class="v-zh text-slate-600">瑜伽</span><button onclick="speakKorean('요가', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">회의하다</span><span class="v-zh text-slate-600">開會</span><button onclick="speakKorean('회의하다', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">수업</span><span class="v-zh text-slate-600">課</span><button onclick="speakKorean('수업', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">요즘</span><span class="v-zh text-slate-600">最近</span><button onclick="speakKorean('요즘', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">근처</span><span class="v-zh text-slate-600">附近</span><button onclick="speakKorean('근처', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">생활</span><span class="v-zh text-slate-600">生活</span><button onclick="speakKorean('생활', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">보통</span><span class="v-zh text-slate-600">平常</span><button onclick="speakKorean('보통', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">항상</span><span class="v-zh text-slate-600">總是</span><button onclick="speakKorean('항상', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">산책하다</span><span class="v-zh text-slate-600">散步</span><button onclick="speakKorean('산책하다', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">가르치다</span><span class="v-zh text-slate-600">教</span><button onclick="speakKorean('가르치다', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">도서관</span><span class="v-zh text-slate-600">圖書館</span><button onclick="speakKorean('도서관', event)" class="no-print text-indigo-500 hover:text-indigo-700"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-2: 7-2 日常生活與運動 -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden page-break-avoid print-no-shadow">
+                    <div class="bg-blue-50/80 px-5 py-3.5 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-bold text-blue-950">2. 7-2 日常生活、運動搭配（하다 vs 치다）與閱讀詞彙</h3>
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-900">課本 p.180–186</span>
+                    </div>
+
+                    <div class="p-5 space-y-5">
+                        <!-- 日常生活 4 詞 -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold text-blue-700">🔔 學業</span>
+                                    <button onclick="speakKorean('수업이 끝나다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                </div>
+                                <span class="v-ko text-lg font-bold text-slate-900 block">수업이 끝나다</span>
+                                <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">下課</span>
+                            </div>
+                            <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold text-blue-700">📝 考試</span>
+                                    <button onclick="speakKorean('시험이 끝나다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                </div>
+                                <span class="v-ko text-lg font-bold text-slate-900 block">시험이 끝나다</span>
+                                <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">考完試</span>
+                            </div>
+                            <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold text-emerald-700">✈️ 休閒</span>
+                                    <button onclick="speakKorean('여행하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                </div>
+                                <span class="v-ko text-lg font-bold text-slate-900 block">여행하다</span>
+                                <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">旅行</span>
+                            </div>
+                            <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-bold text-emerald-700">⛺ 戶外</span>
+                                    <button onclick="speakKorean('캠핑을 하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                </div>
+                                <span class="v-ko text-lg font-bold text-slate-900 block">캠핑을 하다</span>
+                                <span class="v-zh text-sm sm:text-base font-semibold text-slate-600 block mt-0.5">露營</span>
+                            </div>
+                        </div>
+
+                        <!-- 運動動詞搭配雙欄對比 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-blue-50/50 rounded-xl p-4 border-t-4 border-blue-500 border-x border-b border-blue-200">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="font-bold text-blue-950 text-sm sm:text-base">搭配動詞「~하다」</span>
+                                    <span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-900">4 項</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-2.5 bg-white hover:bg-blue-50 rounded-lg border border-blue-100 flex items-center justify-between gap-1">
+                                        <div><span class="v-ko text-lg font-bold text-slate-900 block">축구하다</span><span class="v-zh text-sm text-slate-600 block">踢足球</span></div>
+                                        <button onclick="speakKorean('축구하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-2.5 bg-white hover:bg-blue-50 rounded-lg border border-blue-100 flex items-center justify-between gap-1">
+                                        <div><span class="v-ko text-lg font-bold text-slate-900 block">농구하다</span><span class="v-zh text-sm text-slate-600 block">打籃球</span></div>
+                                        <button onclick="speakKorean('농구하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-2.5 bg-white hover:bg-blue-50 rounded-lg border border-blue-100 flex items-center justify-between gap-1">
+                                        <div><span class="v-ko text-lg font-bold text-slate-900 block">야구하다</span><span class="v-zh text-sm text-slate-600 block">打棒球</span></div>
+                                        <button onclick="speakKorean('야구하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-2.5 bg-white hover:bg-blue-50 rounded-lg border border-blue-100 flex items-center justify-between gap-1">
+                                        <div><span class="v-ko text-lg font-bold text-slate-900 block">수영하다</span><span class="v-zh text-sm text-slate-600 block">游泳</span></div>
+                                        <button onclick="speakKorean('수영하다', event)" class="no-print p-1 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-amber-50/50 rounded-xl p-4 border-t-4 border-amber-500 border-x border-b border-amber-200">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="font-bold text-amber-950 text-sm sm:text-base">搭配動詞「~치다」（揮拍／揮桿擊打）</span>
+                                    <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900">必考陷阱</span>
+                                </div>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-2.5 bg-white hover:bg-amber-50 rounded-lg border border-amber-100 flex items-center justify-between">
+                                        <div><span class="v-ko text-lg font-bold text-slate-900 block">테니스 치다</span><span class="v-zh text-sm text-slate-600 block">打網球</span></div>
+                                        <button onclick="speakKorean('테니스 치다', event)" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                    <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer p-2.5 bg-white hover:bg-amber-50 rounded-lg border border-amber-100 flex items-center justify-between">
+                                        <div><span class="v-ko text-lg font-bold text-slate-900 block">골프 치다</span><span class="v-zh text-sm text-slate-600 block">打高爾夫球</span></div>
+                                        <button onclick="speakKorean('골프 치다', event)" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 一日時段時間軸 -->
+                        <div class="bg-indigo-50/50 rounded-xl p-3.5 border border-indigo-100">
+                            <p class="text-sm font-bold text-indigo-950 mb-2">🌅 一日時段軸線（p.184）</p>
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-indigo-200 rounded-lg"><span class="v-ko font-bold text-slate-900">아침</span><span class="v-zh text-slate-600">早上</span><button onclick="speakKorean('아침', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <span class="text-indigo-400 font-bold">➔</span>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-indigo-200 rounded-lg"><span class="v-ko font-bold text-slate-900">점심</span><span class="v-zh text-slate-600">中午</span><button onclick="speakKorean('점심', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <span class="text-indigo-400 font-bold">➔</span>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-indigo-200 rounded-lg"><span class="v-ko font-bold text-slate-900">저녁</span><span class="v-zh text-slate-600">傍晚/晚上</span><button onclick="speakKorean('저녁', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <span class="text-indigo-400 font-bold">➔</span>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-indigo-200 rounded-lg"><span class="v-ko font-bold text-slate-900">밤</span><span class="v-zh text-slate-600">夜晚</span><button onclick="speakKorean('밤', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <!-- 7-2 閱讀補充詞精簡網格 -->
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                            <p class="text-sm font-bold text-slate-700 mb-2">📌 7-2 閱讀與寫作補充詞（p.183–186）</p>
+                            <div class="flex flex-wrap gap-2 text-sm">
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">한강</span><span class="v-zh text-slate-600">漢江</span><button onclick="speakKorean('한강', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">캠핑장</span><span class="v-zh text-slate-600">露營區</span><button onclick="speakKorean('캠핑장', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">경복궁</span><span class="v-zh text-slate-600">景福宮</span><button onclick="speakKorean('경복궁', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">한복</span><span class="v-zh text-slate-600">韓服</span><button onclick="speakKorean('한복', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">빌리다</span><span class="v-zh text-slate-600">借</span><button onclick="speakKorean('빌리다', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">먼저</span><span class="v-zh text-slate-600">首先</span><button onclick="speakKorean('먼저', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">정말</span><span class="v-zh text-slate-600">真的</span><button onclick="speakKorean('정말', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">힘들다</span><span class="v-zh text-slate-600">累的・辛苦的</span><button onclick="speakKorean('힘들다', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">사진을 찍다</span><span class="v-zh text-slate-600">拍照</span><button onclick="speakKorean('사진을 찍다', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">구경하다</span><span class="v-zh text-slate-600">參觀・逛</span><button onclick="speakKorean('구경하다', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">놀다</span><span class="v-zh text-slate-600">玩</span><button onclick="speakKorean('놀다', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                                <div onclick="toggleCardReveal(this)" class="vocab-card cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-blue-50 border border-slate-200 rounded-lg"><span class="v-ko font-bold text-slate-900">쉬다</span><span class="v-zh text-slate-600">休息</span><button onclick="speakKorean('쉬다', event)" class="no-print text-indigo-500"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 第四單元：硬音化 2 × 課本短文精讀 × 課前開口暖身 -->
+        <!-- ========================================================= -->
+        <section id="section-4" class="mb-10 scroll-mt-8">
+            <div class="flex items-center gap-2.5 mb-5 pb-2 border-b-2 border-emerald-200">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">第四單元</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900">🔊 硬音化 2・課本短文精讀與課前檢核</h2>
+            </div>
+
+            <!-- 4-1: 硬音化 2 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6 page-break-avoid print-no-shadow">
+                <div class="bg-emerald-50/80 px-5 py-3.5 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-bold text-emerald-950">1. 發音重點：硬音化 2（경음화 2）</h3>
+                    <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-900">課本 p.177・p.187</span>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200">
+                        <p class="text-sm sm:text-base font-bold text-emerald-950">
+                            收音發代表音 <span class="px-1.5 py-0.5 bg-white rounded border border-emerald-300">[ㄷ]</span>（如 ㅅ, ㅆ, ㅈ, ㅊ, ㅌ, ㄷ）之後遇到 <span class="font-bold">ㄱ, ㄷ, ㅂ, ㅅ, ㅈ</span> 時，分別讀為緊音 <span class="font-bold text-emerald-800">[ㄲ, ㄸ, ㅃ, ㅆ, ㅉ]</span>。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xl font-bold text-slate-900 block">몇 시</span>
+                                <span class="text-base font-bold text-emerald-700 mt-0.5 block">[멷씨]</span>
+                            </div>
+                            <button onclick="speakKorean('몇 시')" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> 聽</button>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xl font-bold text-slate-900 block">다섯 시</span>
+                                <span class="text-base font-bold text-emerald-700 mt-0.5 block">[다섣씨]</span>
+                            </div>
+                            <button onclick="speakKorean('다섯 시')" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> 聽</button>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xl font-bold text-slate-900 block">여섯 시</span>
+                                <span class="text-base font-bold text-emerald-700 mt-0.5 block">[여섣씨]</span>
+                            </div>
+                            <button onclick="speakKorean('여섯 시')" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-full"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> 聽</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-2: 課本短文串聯精讀 (다니엘의 일기 p.182) -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6 page-break-avoid print-no-shadow">
+                <div class="bg-indigo-50/80 px-5 py-3.5 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-bold text-indigo-950">2. 📖 一篇串聯全課文法：課本閱讀《다니엘의 일기》</h3>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-900">課本 p.182</span>
+                        <button onclick="speakKorean('어제는 토요일이었어요. 저는 아침에 일찍 민우 씨를 만났어요. 먼저 한복 가게에 갔어요. 한복 가게에서 한복을 빌렸어요. 우리는 한복을 입고 경복궁에 갔어요. 경복궁을 구경하고 인사동에도 갔어요. 우리는 사진도 많이 찍었어요. 밤 아홉 시까지 민우 씨하고 놀았어요. 열 시쯤 집에 왔어요. 정말 재미있었어요.')" class="no-print inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-full transition-colors">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            朗讀全文
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <!-- 文法色標圖例 -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                        <span class="text-slate-500">色標對照：</span>
+                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900">時間・쯤・까지</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900">動作順序 -고</span>
+                        <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">過去式 / 縮約</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">本課副詞・生詞</span>
+                    </div>
+
+                    <!-- 韓文本文 -->
+                    <div class="bg-amber-50/40 rounded-xl p-4 sm:p-5 border border-amber-200/80 text-lg sm:text-xl leading-loose font-medium text-slate-900">
+                        어제는 <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">토요일이었어요</span>.
+                        저는 아침에 <span class="bg-emerald-100 text-emerald-950 font-bold px-1 rounded">일찍</span> 민우 씨를 <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">만났어요</span>.
+                        <span class="bg-emerald-100 text-emerald-950 font-bold px-1 rounded">먼저</span> <span class="bg-emerald-100 text-emerald-950 font-bold px-1 rounded">한복</span> 가게에 <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">갔어요</span>.
+                        한복 가게에서 한복을 <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">빌렸어요</span>.
+                        우리는 한복을 <span class="bg-rose-100 text-rose-950 font-bold px-1 rounded">입고</span> <span class="bg-emerald-100 text-emerald-950 font-bold px-1 rounded">경복궁</span>에 <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">갔어요</span>.
+                        경복궁을 <span class="bg-rose-100 text-rose-950 font-bold px-1 rounded">구경하고</span> 인사동에도 <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">갔어요</span>.
+                        우리는 사진도 <span class="bg-emerald-100 text-emerald-950 font-bold px-1 rounded">많이</span> <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">찍었어요</span>.
+                        <span class="bg-amber-100 text-amber-950 font-bold px-1 rounded">밤 9시까지</span> 민우 씨하고 <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">놀았어요</span>.
+                        <span class="bg-amber-100 text-amber-950 font-bold px-1 rounded">10시쯤</span> 집에 <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">왔어요</span>.
+                        <span class="bg-emerald-100 text-emerald-950 font-bold px-1 rounded">정말</span> <span class="bg-indigo-100 text-indigo-950 font-bold px-1 rounded">재미있었어요</span>.
+                    </div>
+
+                    <!-- 可折疊中文翻譯 -->
+                    <details class="bg-slate-50 rounded-xl border border-slate-200 p-3.5">
+                        <summary class="cursor-pointer text-sm sm:text-base font-bold text-indigo-800 select-none">
+                            👀 點擊展開／收合中文翻譯（先自己試讀再對照！）
+                        </summary>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mt-2.5 pt-2.5 border-t border-slate-200">
+                            昨天是星期六。我早上很早和民佑見了面。首先去了韓服店，在韓服店借了韓服。我們穿了韓服後去了景福宮。參觀完景福宮後，也去了仁寺洞。我們也拍了很多照片。和民佑一直玩到晚上九點。大概十點回到家。真的很有趣。
+                        </p>
+                    </details>
+
+                    <!-- 初學者重點拆解 -->
+                    <div class="bg-indigo-50/60 rounded-xl p-4 border border-indigo-100">
+                        <p class="text-sm font-bold text-indigo-950 mb-2">🔍 初學者關鍵句拆解：</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-sm">
+                            <div class="bg-white rounded-lg p-3 border border-indigo-100">
+                                <span class="font-bold text-indigo-900 block">한복을 빌렸어요</span>
+                                <span class="text-slate-600">原形 <code class="font-bold">빌리다</code>（借）➔ <code class="font-bold">ㅣ+었→였</code></span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 border border-indigo-100">
+                                <span class="font-bold text-rose-900 block">구경하고 인사동에도 갔어요</span>
+                                <span class="text-slate-600">先逛完景福宮 <code class="font-bold">-고</code> 再去仁寺洞（過去式放句尾）</span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 border border-indigo-100">
+                                <span class="font-bold text-amber-900 block">밤 9시까지 … 놀았어요</span>
+                                <span class="text-slate-600">單用 <code class="font-bold">까지</code> 表「直到晚上九點」；<code class="font-bold">놀다→놀았어요</code></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-3: 課前開口暖身 + 自我檢核 -->
+            <div id="warmup-card" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden page-break-avoid print-no-shadow">
+                <div class="bg-emerald-50/80 px-5 py-3.5 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-bold text-emerald-950">3. 課前開口暖身與自我檢核（자기 평가）</h3>
+                    <button type="button" id="warmup-toggle-btn" onclick="toggleWarmupMask()" class="no-print px-3 py-1 rounded-full bg-white hover:bg-emerald-100 border border-emerald-300 text-xs font-bold text-emerald-900 transition-colors">
+                        🙈 遮住回答練習開口
+                    </button>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <!-- 對話 1 -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" class="no-print mt-1.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer" aria-label="檢核項目 1">
+                                <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold mt-1 flex-shrink-0">가</span>
+                                <div>
+                                    <p class="text-lg font-bold text-slate-900">보통 몇 시에 일어나요?</p>
+                                    <p class="text-sm text-slate-600">你平常幾點起床？</p>
+                                </div>
+                            </div>
+                            <button onclick="speakKorean('보통 몇 시에 일어나요?')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                        </div>
+                        <div class="flex items-start justify-between gap-2 pl-2 border-l-2 border-emerald-300">
+                            <div class="flex items-start gap-2.5">
+                                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold mt-1 flex-shrink-0">나</span>
+                                <div onclick="this.classList.toggle('is-revealed')" class="warmup-ans cursor-pointer" title="遮罩時點擊可看參考回答">
+                                    <p class="text-lg font-bold text-slate-900">8시에 일어나요.</p>
+                                    <p class="text-sm text-slate-600">八點起床。（試著換成自己的起床時間！）</p>
+                                </div>
+                            </div>
+                            <button onclick="speakKorean('여덟 시에 일어나요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                        </div>
+                    </div>
+
+                    <!-- 對話 2 -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" class="no-print mt-1.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer" aria-label="檢核項目 2">
+                                <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold mt-1 flex-shrink-0">가</span>
+                                <div>
+                                    <p class="text-lg font-bold text-slate-900">몇 시부터 몇 시까지 요리를 배워요?</p>
+                                    <p class="text-sm text-slate-600">從幾點到幾點學料理？</p>
+                                </div>
+                            </div>
+                            <button onclick="speakKorean('몇 시부터 몇 시까지 요리를 배워요?')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                        </div>
+                        <div class="flex items-start justify-between gap-2 pl-2 border-l-2 border-emerald-300">
+                            <div class="flex items-start gap-2.5">
+                                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold mt-1 flex-shrink-0">나</span>
+                                <div onclick="this.classList.toggle('is-revealed')" class="warmup-ans cursor-pointer" title="遮罩時點擊可看參考回答">
+                                    <p class="text-lg font-bold text-slate-900">4시부터 5시까지 배워요.</p>
+                                    <p class="text-sm text-slate-600">從四點學到五點。（注意 5시 唸 [다섣씨]！）</p>
+                                </div>
+                            </div>
+                            <button onclick="speakKorean('네 시부터 다섯 시까지 배워요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                        </div>
+                    </div>
+
+                    <!-- 對話 3 -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" class="no-print mt-1.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer" aria-label="檢核項目 3">
+                                <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold mt-1 flex-shrink-0">가</span>
+                                <div>
+                                    <p class="text-lg font-bold text-slate-900">어제 수업이 끝나고 뭐 했어요?</p>
+                                    <p class="text-sm text-slate-600">昨天下課後做了什麼？</p>
+                                </div>
+                            </div>
+                            <button onclick="speakKorean('어제 수업이 끝나고 뭐 했어요?')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                        </div>
+                        <div class="flex items-start justify-between gap-2 pl-2 border-l-2 border-emerald-300">
+                            <div class="flex items-start gap-2.5">
+                                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold mt-1 flex-shrink-0">나</span>
+                                <div onclick="this.classList.toggle('is-revealed')" class="warmup-ans cursor-pointer" title="遮罩時點擊可看參考回答">
+                                    <p class="text-lg font-bold text-slate-900">밥을 먹고 쉬었어요.</p>
+                                    <p class="text-sm text-slate-600">吃了飯然後休息了。（試著套用 -고 + 過去式回答！）</p>
+                                </div>
+                            </div>
+                            <button onclick="speakKorean('밥을 먹고 쉬었어요.')" class="no-print p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-full flex-shrink-0"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部返回導覽 -->
+        <div class="no-print bg-amber-50/70 rounded-xl p-4 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-sm font-semibold text-amber-950">✅ 3 個自我檢核都能開口回答後，就能輕鬆進入第七章課堂囉！</span>
+            <div class="flex flex-wrap gap-2">
+                <a href="/korean-notes/docs/preview/snu-1a-ch06" target="_parent" class="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 text-sm font-bold rounded-lg transition-colors">
+                    ← 單元 6：날짜와 요일
+                </a>
+                <a href="/korean-notes/docs/preview" target="_parent" class="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 text-sm font-bold rounded-lg transition-colors">
+                    返回預習總覽
+                </a>
+                <a href="/korean-notes/docs/preview/snu-1a-ch08" target="_parent" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg shadow-sm transition-colors">
+                    下一章：單元 8 날씨 →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ========== 1. 互動時鐘讀法練習器 ========== */
+        const HOURS_KO = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+        const MINS_LIST = [
+            { val: 0, label: ':00', ko: '' },
+            { val: 10, label: ':10', ko: '십 분' },
+            { val: 20, label: ':20', ko: '이십 분' },
+            { val: 30, label: ':30', ko: '삼십 분' },
+            { val: 40, label: ':40', ko: '사십 분' },
+            { val: 50, label: ':50', ko: '오십 분' }
+        ];
+        const HOUR_PRON_TIPS = {
+            5: '⚠️ 硬音化：[다섣씨]',
+            6: '⚠️ 硬音化：[여섣씨]',
+            8: '💡 雙收音簡化：[여덜씨]'
+        };
+
+        let selectedHour = 5;
+        let selectedMin = 30;
+
+        function getClockPhrases() {
+            const hStr = HOURS_KO[selectedHour] + ' 시';
+            const minObj = MINS_LIST.find(m => m.val === selectedMin) || MINS_LIST[0];
+            const full = minObj.ko ? (hStr + ' ' + minObj.ko) : hStr;
+            const alt = selectedMin === 30 ? (hStr + ' 반') : '';
+            return { full, alt };
+        }
+
+        function renderClock() {
+            const pad = n => String(n).padStart(2, '0');
+            document.getElementById('clock-digital').textContent = pad(selectedHour) + ':' + pad(selectedMin);
+            const { full, alt } = getClockPhrases();
+            document.getElementById('clock-ko').textContent = full;
+
+            const altEl = document.getElementById('clock-alt');
+            const altBtn = document.getElementById('clock-speak-alt-btn');
+            if (alt) {
+                altEl.textContent = '＝ ' + alt;
+                altEl.classList.remove('hidden');
+                altBtn.classList.remove('hidden');
+            } else {
+                altEl.classList.add('hidden');
+                altBtn.classList.add('hidden');
+            }
+
+            const pronEl = document.getElementById('clock-pron');
+            if (HOUR_PRON_TIPS[selectedHour]) {
+                pronEl.textContent = HOUR_PRON_TIPS[selectedHour];
+                pronEl.classList.remove('hidden');
+            } else {
+                pronEl.classList.add('hidden');
+            }
+
+            // 更新按鈕高亮
+            document.querySelectorAll('#hour-btns button').forEach(btn => {
+                const active = Number(btn.dataset.val) === selectedHour;
+                btn.className = active
+                    ? 'py-1.5 rounded-lg text-sm font-bold bg-amber-600 text-white shadow-sm transition-colors'
+                    : 'py-1.5 rounded-lg text-sm font-bold bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 transition-colors';
+            });
+            document.querySelectorAll('#min-btns button').forEach(btn => {
+                const active = Number(btn.dataset.val) === selectedMin;
+                btn.className = active
+                    ? 'py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white shadow-sm transition-colors'
+                    : 'py-1.5 rounded-lg text-sm font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-200 transition-colors';
+            });
+        }
+
+        function initClockControls() {
+            const hourWrap = document.getElementById('hour-btns');
+            for (let h = 1; h <= 12; h++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.val = h;
+                btn.textContent = h + '시';
+                btn.onclick = () => { selectedHour = h; renderClock(); };
+                hourWrap.appendChild(btn);
+            }
+            const minWrap = document.getElementById('min-btns');
+            MINS_LIST.forEach(m => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.val = m.val;
+                btn.textContent = m.label;
+                btn.onclick = () => { selectedMin = m.val; renderClock(); };
+                minWrap.appendChild(btn);
+            });
+            renderClock();
+        }
+
+        function speakClock(useAlt) {
+            const { full, alt } = getClockPhrases();
+            speakKorean(useAlt && alt ? alt : full);
+        }
+
+        function randomClock() {
+            selectedHour = Math.floor(Math.random() * 12) + 1;
+            selectedMin = MINS_LIST[Math.floor(Math.random() * MINS_LIST.length)].val;
+            renderClock();
+            speakClock(false);
+        }
+
+        /* ========== 2. 單字遮罩自測 ========== */
+        function setVocabMask(mode) {
+            const zone = document.getElementById('vocab-zone');
+            zone.classList.remove('mask-zh', 'mask-ko');
+            if (mode === 'zh') zone.classList.add('mask-zh');
+            if (mode === 'ko') zone.classList.add('mask-ko');
+            zone.querySelectorAll('.vocab-card.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+
+            document.querySelectorAll('.mask-btn').forEach(btn => {
+                const active = btn.dataset.mask === mode;
+                btn.className = active
+                    ? 'mask-btn px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow-sm transition-colors'
+                    : 'mask-btn px-3 py-1 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors';
+            });
+        }
+
+        function toggleCardReveal(el) {
+            const zone = document.getElementById('vocab-zone');
+            if (zone.classList.contains('mask-zh') || zone.classList.contains('mask-ko')) {
+                el.classList.toggle('is-revealed');
+            }
+        }
+
+        /* ========== 3. 暖身問答盲測切換 ========== */
+        function toggleWarmupMask() {
+            const card = document.getElementById('warmup-card');
+            const btn = document.getElementById('warmup-toggle-btn');
+            const hidden = card.classList.toggle('hide-answer');
+            card.querySelectorAll('.warmup-ans.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+            btn.textContent = hidden ? '👀 顯示全部回答' : '🙈 遮住回答練習開口';
+        }
+
+        /* ========== 4. 側邊章節自動高亮 ========== */
+        (function () {
+            initClockControls();
+
+            const sideNav = document.querySelector('nav[aria-label="章節導覽"]');
+            if (window.self !== window.top) {
+                if (sideNav) sideNav.style.display = 'none';
+                return;
+            }
+            const links = document.querySelectorAll('.side-nav-link');
+            const sections = Array.from(links)
+                .map(link => document.getElementById(link.dataset.target))
+                .filter(Boolean);
+
+            if (!sections.length) return;
+
+            function setActive(id) {
+                links.forEach(link => {
+                    const isActive = link.dataset.target === id;
+                    link.classList.toggle('bg-amber-50', isActive);
+                    link.classList.toggle('text-amber-800', isActive);
+                    link.classList.toggle('text-slate-600', !isActive);
+                });
+            }
+
+            const observer = new IntersectionObserver(
+                entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            setActive(entry.target.id);
+                        }
+                    });
+                },
+                { rootMargin: '-20% 0px -65% 0px' }
+            );
+
+            sections.forEach(section => observer.observe(section));
+        })();
+    </script>
+</body>
+</html>

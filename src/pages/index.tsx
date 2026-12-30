@@ -53,6 +53,65 @@ const REFERENCE_CARDS: ReferenceCard[] = [
   },
 ];
 
+interface PreviewCard {
+  badge: string;
+  title: string;
+  subtitle: string;
+  meta: string;
+  to: string;
+}
+
+const PREVIEW_CARDS: PreviewCard[] = [
+  {
+    badge: '預習中 🌱',
+    title: '單元 6：날짜와 요일（日期和星期）',
+    subtitle:
+      '6-1 토요일에 친구를 만나요 ／ 6-2 친구들하고 밥을 먹을 거예요 — 未來式變身器、에/도/만、유월/시월 陷阱與硬音化 1。',
+    meta: '課本 p.158–171 · 文法書 p.24–27',
+    to: '/docs/preview/snu-1a-ch06',
+  },
+  {
+    badge: '預習中 🌱',
+    title: '單元 7：시간（時間）',
+    subtitle:
+      '7-1 보통 몇 시에 일어나요? ／ 7-2 어제 한강공원에 갔어요 — 互動時鐘、부터/까지、-고、過去式縮約與硬音化 2。',
+    meta: '課本 p.174–187 · 文法書 p.28–31',
+    to: '/docs/preview/snu-1a-ch07',
+  },
+  {
+    badge: '完結章 🌱',
+    title: '單元 8：날씨（天氣）',
+    subtitle:
+      '8-1 오늘 날씨가 어때요? ／ 8-2 토요일에는 비가 오고 조금 추워요 — ㅂ 不規則變身器、提議句型、못 vs 안 與雙收音 ㄺ。',
+    meta: '課本 p.190–203 · 文法書 p.32–35',
+    to: '/docs/preview/snu-1a-ch08',
+  },
+  {
+    badge: '單元 6 對練 👥',
+    title: '1A 單元 6：날짜와 요일（日期和星期）雙人對練',
+    subtitle:
+      '유월/시월 快閃、오늘 不加 에、-(으)ㄹ 거예요 變形手術、도/만 取代規則與改期突發對話（支援 A/B 防劇透）。',
+    meta: '?practice-role=role_b',
+    to: '/docs/preview/snu-1a-ch06-practice',
+  },
+  {
+    badge: '單元 7 對練 👥',
+    title: '1A 單元 7：시간（時間）雙人對練',
+    subtitle:
+      '時間報讀快閃、過去式母音縮約、부터~까지 vs 에서~까지 與課本 7-1/7-2 對話替換（支援 A/B 防劇透）。',
+    meta: '?practice-role=role_b',
+    to: '/docs/preview/snu-1a-ch07-practice',
+  },
+  {
+    badge: '單元 8 對練 👥',
+    title: '1A 單元 8：날씨（天氣）雙人對練',
+    subtitle:
+      'ㅂ 不規則 9 詞三態連發、못 vs 안 拆寫陷阱、雙收音 ㄺ 與課本 8-1 電話約週末（支援 A/B 防劇透）。',
+    meta: '?practice-role=role_b',
+    to: '/docs/preview/snu-1a-ch08-practice',
+  },
+];
+
 export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
   const pluginData = usePluginData('lesson-search-index') as
@@ -113,6 +172,39 @@ export default function Home(): ReactNode {
       </header>
 
       <main className={styles.dashboardMain}>
+        {/* 課前預習專區 */}
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <div>
+              <Heading as="h2" className={styles.sectionTitle}>
+                🌱 課前預習專區
+              </Heading>
+              <p className={styles.sectionDesc}>
+                依《新首爾大學韓國語+ 1A》獨立整理單字、文法框架與發音重點，支援點擊發音與遮罩自測
+              </p>
+            </div>
+            <Link className={styles.sectionLink} to="/docs/preview">
+              查看預習總覽 ➔
+            </Link>
+          </div>
+
+          <div className={styles.previewGrid}>
+            {PREVIEW_CARDS.map((item) => (
+              <Link key={item.to} to={item.to} className={styles.previewCard}>
+                <div className={styles.previewCardTop}>
+                  <span className={styles.previewBadge}>{item.badge}</span>
+                  <span className={styles.previewMeta}>{item.meta}</span>
+                </div>
+                <Heading as="h3" className={styles.previewCardTitle}>
+                  {item.title}
+                </Heading>
+                <p className={styles.previewCardDesc}>{item.subtitle}</p>
+                <span className={styles.previewCardArrow}>開始預習 ➔</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* 文法與單字速查專區 */}
         <section className={styles.section}>
           <div className={styles.sectionHeader}>

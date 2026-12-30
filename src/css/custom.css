@@ -54,3 +54,11 @@
 .markdown table td {
   padding: 0.55rem 0.9rem;
 }
+
+/* 縮小文件頁面主標題，避免預設 3rem 過大 */
+.markdown > header > h1,
+.markdown > h1:first-child {
+  font-size: 1.75rem;
+  line-height: 1.35;
+  margin-bottom: 1rem;
+}

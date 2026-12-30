@@ -139,6 +139,12 @@ const config: Config = {
           label: '文法與單字庫 📚',
         },
         {
+          type: 'docSidebar',
+          sidebarId: 'previewSidebar',
+          position: 'left',
+          label: '課前預習 🌱',
+        },
+        {
           to: latestLessonPath,
           label: '最新課堂 🚀',
           position: 'left',

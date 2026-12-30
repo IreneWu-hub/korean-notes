@@ -76,6 +76,18 @@
    - 短題目與單字抽考區優先採用**雙欄表格**排版，節省垂直空間並方便快速掃讀。
 5. **詳細規範參考**：[.agents/skills/korean-practice-generator/SKILL.md](file:///c:/Users/Irene/Documents/_Project/korean-notes/.agents/skills/korean-practice-generator/SKILL.md)。
 
+## 課前預習與分工規範 (Preview & Zero-Duplication Workflow)
+1. **存放路徑與獨立目錄**：
+   - 互動式預習 HTML：`static/preview/{BOOK}-{CH}.html`（如 `snu-1a-ch07.html`），與 `static/lessons/` 完全分離。
+   - Docusaurus 封裝頁：`docs/preview/{BOOK}-{CH}.mdx`（嵌入 `<LessonViewer />`）。
+   - 預習後雙人實戰變換練習：`docs/preview/{BOOK}-{CH}-practice.mdx`（**一單元一頁、不照抄課本原句、重變形與即興應變**）。
+2. **課前預習 vs 課堂筆記分工（不重複貼課本）**：
+   - **`課前預習 🌱`**：負責教材完整單字、文法公式、音變規則、閱讀短文與互動練習器。
+   - **`韓文課程`（課堂筆記）**：若該進度已有對應預習頁，**不再重複抄錄課本基礎單字與文法**，改於頁首「課堂進度範圍」直接掛上連結連回預習頁，課堂 HTML 專注記錄**老師額外補充、口語說法、文化差異、易錯提醒與作業／考試**。
+3. **詳細規範參考**：
+   - [.agents/skills/korean-preview-generator/SKILL.md](file:///c:/Users/Irene/Documents/_Project/korean-notes/.agents/skills/korean-preview-generator/SKILL.md)
+   - [.agents/skills/korean-preview-practice-generator/SKILL.md](file:///c:/Users/Irene/Documents/_Project/korean-notes/.agents/skills/korean-preview-practice-generator/SKILL.md)
+
 ## 文法與單字庫統整規範 (Reference Database Rules)
 1. **收錄路徑**：`docs/reference/`
    - `index.mdx`：總覽首頁與進度追蹤看板（包含統整狀態、待更新範圍、分類導覽）
