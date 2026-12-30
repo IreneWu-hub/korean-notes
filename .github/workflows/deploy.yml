@@ -10,6 +10,11 @@ permissions:
   pages: write
   id-token: write
 
+# 連續 push 時自動取消舊的部署，只保留最新一筆
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
